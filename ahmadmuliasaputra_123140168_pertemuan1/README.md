@@ -25,7 +25,10 @@ ahmadmuliasaputra_123140168_pertemuan1/
 │   ├── latihan_dasar.html
 │   └── latihan_dasar.js
 └── screenshots/
-    └── .gitkeep
+    ├── .gitkeep
+    ├── 01_form_utama.png
+    ├── 02_validasi_error.png
+    └── 03_keranjang_kalkulator.png
 ```
 
 ## Cara Menjalankan
@@ -60,13 +63,11 @@ Data keranjang disimpan di key `kasir_keranjang_123140168` menggunakan `JSON.str
 
 ## Screenshot
 
-Letakkan tangkapan layar aplikasi pada folder `screenshots/` sesuai nama file berikut:
+### 1. Form Utama dan Keranjang (Kondisi Awal)
+![Tampilan Awal Form Utama](screenshots/01_form_utama.png)
 
-### Form Utama dan Keranjang
-![Tampilan Form Utama dan Keranjang](screenshots/form_utama.png)
+### 2. Tampilan Error Validasi Input
+![Tampilan Error Validasi Input](screenshots/02_validasi_error.png)
 
-### Tampilan Error Validasi Input
-![Tampilan Error Validasi Input](screenshots/validasi_error.png)
-
-### Hasil Perhitungan Diskon, Kembalian, dan Tabel Keranjang
-![Hasil Perhitungan Diskon, Kembalian, dan Tabel Keranjang](screenshots/hasil_perhitungan.png)
+### 3. Keranjang Terisi, Diskon Otomatis, dan Perhitungan Kembalian
+![Tampilan Keranjang Belanja, Diskon, dan Kembalian](screenshots/03_keranjang_kalkulator.png)

@@ -261,6 +261,10 @@ body {
   margin: 0;
 }
 
+.ringkasan-row dd {
+  white-space: nowrap;
+}
+
 .ringkasan-total {
   margin-top: 6px;
   padding-top: 10px;
