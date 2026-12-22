@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Dasar JavaScript - Pertemuan 1</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="latihan_dasar.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <h1>Latihan Dasar JavaScript</h1>
+        <p class="subtitle">Demonstrasi variabel, kondisional, loop, map/filter/reduce, dan DOM sederhana</p>
+      </div>
+      <nav aria-label="Navigasi kembali">
+        <a href="../index.html" class="nav-link">Kembali ke Mini POS</a>
+      </nav>
+    </header>
+
+    <main class="modul-list">
+      <section class="card">
+        <h2 class="card-title">1. Variabel let dan const</h2>
+        <p id="output-variabel"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">2. Kondisional (if / else if / else)</h2>
+        <p id="output-kondisional"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">3. Perulangan for</h2>
+        <ul id="output-loop" class="output-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">4. Array Method (map, filter, reduce)</h2>
+        <p><strong>Hasil map (label produk):</strong></p>
+        <ul id="output-map" class="output-list"></ul>
+        <p><strong>Hasil filter (harga minimal Rp 10.000):</strong></p>
+        <ul id="output-filter" class="output-list"></ul>
+        <p><strong>Hasil reduce (total harga seluruh sampel):</strong> <span id="output-reduce" class="angka"></span></p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">5. Manipulasi DOM Sederhana</h2>
+        <p>Contoh penambahan jumlah stok barang menggunakan event click:</p>
+        <div class="stok-bar">
+          <button type="button" id="btn-tambah-stok" class="btn btn-primary">Tambah Stok (+1)</button>
+          <span id="info-stok" class="angka">Stok saat ini: 5 unit</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

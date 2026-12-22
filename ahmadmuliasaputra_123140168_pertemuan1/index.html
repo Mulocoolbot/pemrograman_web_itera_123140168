@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir &amp; Keranjang Belanja - Mini POS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <h1>Kasir &amp; Keranjang Belanja</h1>
+        <p class="subtitle">Aplikasi Mini POS - Praktikum PAW Pertemuan 1 (Ahmad Mulia Saputra - 123140168)</p>
+      </div>
+      <nav aria-label="Navigasi modul">
+        <a href="modul/latihan_dasar.html" class="nav-link">Lihat Latihan Dasar JS</a>
+      </nav>
+    </header>
+
+    <main class="layout-grid">
+      <div class="panel-kiri">
+        <section class="card" aria-labelledby="judul-form">
+          <h2 id="judul-form" class="card-title">Input Barang</h2>
+          <form id="form-barang" novalidate>
+            <div class="form-group">
+              <label for="nama-barang">Nama Barang</label>
+              <input
+                type="text"
+                id="nama-barang"
+                name="namaBarang"
+                placeholder="Contoh: Buku Tulis"
+                autocomplete="off"
+              >
+              <small class="error-text" id="error-nama" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="harga-barang">Harga Satuan (Rp)</label>
+              <input
+                type="number"
+                id="harga-barang"
+                name="hargaBarang"
+                placeholder="Minimal 500"
+                min="500"
+                step="100"
+              >
+              <small class="error-text" id="error-harga" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="qty-barang">Jumlah / Qty</label>
+              <input
+                type="number"
+                id="qty-barang"
+                name="qtyBarang"
+                placeholder="Minimal 1"
+                min="1"
+                step="1"
+                value="1"
+              >
+              <small class="error-text" id="error-qty" aria-live="polite"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Tambah ke Keranjang</button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="judul-ringkasan">
+          <h2 id="judul-ringkasan" class="card-title">Ringkasan &amp; Pembayaran</h2>
+
+          <div class="form-group">
+            <label for="kode-promo">Kode Promo (Opsional)</label>
+            <input
+              type="text"
+              id="kode-promo"
+              name="kodePromo"
+              placeholder="Masukkan HEMAT10"
+              autocomplete="off"
+            >
+            <small class="helper-text" id="info-promo" aria-live="polite">Diskon 10% otomatis jika total belanja minimal Rp 50.000.</small>
+          </div>
+
+          <dl class="ringkasan-list">
+            <div class="ringkasan-row">
+              <dt>Total Belanja</dt>
+              <dd id="total-belanja" class="angka">Rp 0</dd>
+            </div>
+            <div class="ringkasan-row">
+              <dt id="label-diskon">Diskon (10%)</dt>
+              <dd id="nominal-diskon" class="angka">- Rp 0</dd>
+            </div>
+            <div class="ringkasan-row ringkasan-total">
+              <dt>Total Akhir</dt>
+              <dd><strong id="total-akhir" class="angka">Rp 0</strong></dd>
+            </div>
+          </dl>
+
+          <div class="form-group">
+            <label for="uang-bayar">Uang Bayar (Rp)</label>
+            <input
+              type="number"
+              id="uang-bayar"
+              name="uangBayar"
+              placeholder="Masukkan nominal bayar"
+              min="0"
+              step="500"
+            >
+          </div>
+
+          <div class="kembalian-box">
+            <div class="kembalian-row">
+              <span>Kembalian</span>
+              <strong id="nilai-kembalian" class="angka">-</strong>
+            </div>
+            <p id="status-bayar" class="status-bayar status-netral" aria-live="polite">
+              Tambahkan barang ke keranjang terlebih dahulu.
+            </p>
+          </div>
+
+          <button type="button" id="btn-reset" class="btn btn-secondary btn-full">Transaksi Baru / Reset</button>
+        </section>
+      </div>
+
+      <div class="panel-kanan">
+        <section class="card" aria-labelledby="judul-keranjang">
+          <div class="card-header-inline">
+            <h2 id="judul-keranjang" class="card-title">Keranjang Belanja</h2>
+            <span id="jumlah-item" class="badge-count">0 item</span>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="tabel-keranjang">
+              <thead>
+                <tr>
+                  <th class="col-center">No</th>
+                  <th>Nama Barang</th>
+                  <th class="col-right">Harga Satuan</th>
+                  <th class="col-center">Qty</th>
+                  <th class="col-right">Subtotal</th>
+                  <th class="col-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-keranjang"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
