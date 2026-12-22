@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Dashboard Mahasiswa - Pertemuan 2</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <h1>Personal Dashboard Mahasiswa</h1>
+        <p class="subtitle">Jadwal Tugas Kuliah, Cuaca ITERA, dan Kutipan Harian - Ahmad Mulia Saputra (123140168)</p>
+      </div>
+      <span id="tanggal-hari-ini" class="date-pill"></span>
+    </header>
+
+    <section class="widgets-grid" aria-label="Informasi Harian">
+      <article class="card">
+        <div class="card-header-inline">
+          <h2 class="card-title">Cuaca ITERA</h2>
+          <button type="button" id="btn-refresh-cuaca" class="btn btn-sm btn-secondary">Muat Ulang</button>
+        </div>
+        <div id="konten-cuaca" class="widget-body" aria-live="polite"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header-inline">
+          <h2 class="card-title">Kutipan Harian</h2>
+          <button type="button" id="btn-refresh-kutipan" class="btn btn-sm btn-secondary">Kutipan Baru</button>
+        </div>
+        <div id="konten-kutipan" class="widget-body" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="card" aria-labelledby="judul-form">
+        <h2 id="judul-form" class="card-title">Tambah Tugas</h2>
+        <form id="form-tugas" novalidate>
+          <div class="form-group">
+            <label for="judul-tugas">Judul Tugas</label>
+            <input
+              type="text"
+              id="judul-tugas"
+              name="judulTugas"
+              placeholder="Contoh: Laporan Praktikum PAW 2"
+              autocomplete="off"
+            >
+            <small id="error-judul" class="error-text" aria-live="polite"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="matkul-tugas">Mata Kuliah / Kategori</label>
+            <input
+              type="text"
+              id="matkul-tugas"
+              name="matkulTugas"
+              placeholder="Contoh: Pengembangan Aplikasi Web"
+              autocomplete="off"
+            >
+            <small id="error-matkul" class="error-text" aria-live="polite"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="deadline-tugas">Deadline</label>
+            <input
+              type="date"
+              id="deadline-tugas"
+              name="deadlineTugas"
+            >
+            <small id="error-deadline" class="error-text" aria-live="polite"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-submit-tugas" class="btn btn-primary btn-full">Tambah Tugas</button>
+            <button type="button" id="btn-batal-edit" class="btn btn-secondary btn-full hidden">Batal Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="judul-daftar">
+        <div class="card-header-inline card-header-wrap">
+          <h2 id="judul-daftar" class="card-title">Daftar Tugas &amp; Jadwal</h2>
+          <div id="ringkasan-tugas" class="stats-bar"></div>
+        </div>
+        <ul id="daftar-tugas" class="task-list"></ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
